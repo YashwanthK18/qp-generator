@@ -16,8 +16,10 @@ MAX_SUBQS = 3
 
 # ---------------- REGEX ----------------
 MODULE_RE = re.compile(
-    r'(?:Module|Unit|Part)\s*[\-\–\—:]?\s*([IVX0-9]+)', re.IGNORECASE
+    r'^(?:Part\s*[A-Z]\s*)?\(?\s*(?:Module|Unit)\s*[-:\–\—]?\s*([IVX]+|\d+)\s*\)?',
+    re.IGNORECASE
 )
+
 # Accept "Module – I", "Module-1", "Module 1", "Unit 2", "Part A (Module I)" etc.
 # Q1, Q 1, 1., 1) AND ALSO Q1a, Q2b, 1a, etc.
 QSTART_RE = re.compile(
