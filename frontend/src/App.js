@@ -11,7 +11,8 @@ import {
   X,
   File,
   ListChecks,
-  CheckCircle
+  CheckCircle,
+  Sparkles
 } from 'lucide-react';
 
 // Import API service
@@ -20,33 +21,62 @@ import { generatePaper } from './services/api';
 // ============ HEADER COMPONENT ============
 const Header = () => {
   return (
-    <header style={{
-      background: 'rgba(255, 255, 255, 0.1)',
-      backdropFilter: 'blur(10px)',
-      padding: '2rem 0',
-      borderBottom: '1px solid rgba(255, 255, 255, 0.2)',
-    }}>
+    <header className="header-gradient">
       <div style={{
-        maxWidth: '900px',
+        maxWidth: '1200px',
         margin: '0 auto',
         padding: '0 1rem',
-        textAlign: 'center',
+        position: 'relative',
       }}>
+        {/* Logo positioned at top-left */}
         <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: '1rem',
-          marginBottom: '0.5rem',
+          position: 'absolute',
+          left: '1rem',
+          top: '1.5rem',
         }}>
-          <GraduationCap style={{ width: '40px', height: '40px', color: 'white' }} />
-          <h1 style={{ color: 'white', fontSize: '2rem', fontWeight: '700' }}>
-            Question Paper Generator
-          </h1>
+          <div className="logo-container">
+            <img 
+              src="https://upload.wikimedia.org/wikipedia/en/d/d7/Bangalore_Institute_of_Technology_logo.png" 
+              alt="BIT Logo"
+              className="logo-image"
+            />
+          </div>
         </div>
-        <p style={{ color: 'rgba(255, 255, 255, 0.9)', fontSize: '1.1rem' }}>
-          Create professional question papers in seconds
-        </p>
+
+        {/* Centered College Information */}
+        <div style={{ 
+          textAlign: 'center',
+          paddingTop: '2rem',
+          paddingBottom: '2rem',
+        }}>
+          <h1 className="college-name">
+            Bangalore Institute of Technology
+          </h1>
+          <div className="department-info">
+            <GraduationCap className="grad-icon" />
+            <span>Department of Computer Science & Engineering</span>
+          </div>
+          <p className="motto">
+            "Technology for Prosperity"
+          </p>
+          
+          {/* Decorative line */}
+          <div className="decorative-line"></div>
+          
+          {/* Title Section */}
+          <div style={{ marginTop: '1.5rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.75rem', marginBottom: '0.5rem' }}>
+              <Sparkles style={{ width: '28px', height: '28px', color: '#ffd700' }} />
+              <h2 className="main-title">
+                Question Paper Generator
+              </h2>
+              <Sparkles style={{ width: '28px', height: '28px', color: '#ffd700' }} />
+            </div>
+            <p className="subtitle">
+              Create professional question papers in seconds
+            </p>
+          </div>
+        </div>
       </div>
     </header>
   );
@@ -67,24 +97,22 @@ const FileUpload = ({ files, setFiles }) => {
 
   return (
     <div style={{ marginBottom: '2rem' }}>
-      <h3 style={{ fontSize: '1.25rem', marginBottom: '1rem', color: '#333' }}>Upload Files</h3>
+      <h3 className="section-title">
+        <Upload style={{ width: '24px', height: '24px' }} />
+        Upload Files
+      </h3>
 
       <div
-        style={{
-          border: '2px dashed #667eea',
-          borderRadius: '12px',
-          padding: '3rem 2rem',
-          textAlign: 'center',
-          cursor: 'pointer',
-          background: '#f8f9ff',
-        }}
+        className="upload-box"
         onClick={() => fileInputRef.current?.click()}
       >
-        <Upload style={{ width: '48px', height: '48px', color: '#667eea', margin: '0 auto 1rem', display: 'block' }} />
-        <p style={{ fontSize: '1.1rem', color: '#333', marginBottom: '0.5rem' }}>
+        <div className="upload-icon-wrapper">
+          <Upload className="upload-icon" />
+        </div>
+        <p className="upload-primary-text">
           Click to upload PDF or DOCX files
         </p>
-        <p style={{ color: '#666', fontSize: '0.9rem' }}>Support for multiple files</p>
+        <p className="upload-secondary-text">Support for multiple files</p>
         <input
           ref={fileInputRef}
           type="file"
@@ -96,31 +124,14 @@ const FileUpload = ({ files, setFiles }) => {
       </div>
 
       {files.length > 0 && (
-        <div style={{ marginTop: '1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+        <div className="files-list">
           {files.map((file, index) => (
-            <div key={index} style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.75rem',
-              padding: '0.75rem',
-              background: '#f8f9ff',
-              borderRadius: '8px',
-              border: '1px solid #e0e0e0',
-            }}>
-              <File style={{ width: '20px', height: '20px', color: '#667eea', flexShrink: 0 }} />
-              <span style={{ flex: 1, fontSize: '0.95rem', color: '#333' }}>{file.name}</span>
+            <div key={index} className="file-item">
+              <File className="file-icon" />
+              <span className="file-name">{file.name}</span>
               <button
                 onClick={() => removeFile(index)}
-                style={{
-                  background: '#fee',
-                  border: 'none',
-                  borderRadius: '4px',
-                  padding: '0.25rem',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  color: '#c33',
-                }}
+                className="remove-btn"
               >
                 <X size={16} />
               </button>
@@ -136,31 +147,23 @@ const FileUpload = ({ files, setFiles }) => {
 const PaperTypeSelector = ({ paperType, setPaperType }) => {
   return (
     <div style={{ marginBottom: '2rem' }}>
-      <h3 style={{ fontSize: '1.25rem', marginBottom: '1rem', color: '#333' }}>Paper Type</h3>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1rem' }}>
+      <h3 className="section-title">
+        <FileText style={{ width: '24px', height: '24px' }} />
+        Paper Type
+      </h3>
+      <div className="paper-type-grid">
         
         {/* Normal Paper */}
         <button
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '1rem',
-            padding: '1.25rem',
-            background: paperType === 'normal' ? '#f0f4ff' : '#f8f9ff',
-            border: paperType === 'normal' ? '2px solid #667eea' : '2px solid #e0e0e0',
-            borderRadius: '12px',
-            cursor: 'pointer',
-            textAlign: 'left',
-            boxShadow: paperType === 'normal' ? '0 4px 12px rgba(102, 126, 234, 0.2)' : 'none',
-          }}
+          className={`paper-type-card ${paperType === 'normal' ? 'selected' : ''}`}
           onClick={() => setPaperType('normal')}
         >
-          <FileText style={{ width: '32px', height: '32px', color: '#667eea', flexShrink: 0 }} />
+          <FileText className="paper-type-icon" />
           <div>
-            <div style={{ fontSize: '1rem', fontWeight: '600', color: '#333', marginBottom: '0.25rem' }}>
+            <div className="paper-type-title">
               Normal Question Paper
             </div>
-            <div style={{ fontSize: '0.85rem', color: '#666' }}>
+            <div className="paper-type-desc">
               Structured questions with sub-questions
             </div>
           </div>
@@ -168,26 +171,15 @@ const PaperTypeSelector = ({ paperType, setPaperType }) => {
 
         {/* MCQ Paper */}
         <button
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '1rem',
-            padding: '1.25rem',
-            background: paperType === 'mcq' ? '#f0f4ff' : '#f8f9ff',
-            border: paperType === 'mcq' ? '2px solid #667eea' : '2px solid #e0e0e0',
-            borderRadius: '12px',
-            cursor: 'pointer',
-            textAlign: 'left',
-            boxShadow: paperType === 'mcq' ? '0 4px 12px rgba(102, 126, 234, 0.2)' : 'none',
-          }}
+          className={`paper-type-card ${paperType === 'mcq' ? 'selected' : ''}`}
           onClick={() => setPaperType('mcq')}
         >
-          <ListChecks style={{ width: '32px', height: '32px', color: '#667eea', flexShrink: 0 }} />
+          <ListChecks className="paper-type-icon" />
           <div>
-            <div style={{ fontSize: '1rem', fontWeight: '600', color: '#333', marginBottom: '0.25rem' }}>
+            <div className="paper-type-title">
               MCQ Question Paper
             </div>
-            <div style={{ fontSize: '0.85rem', color: '#666' }}>
+            <div className="paper-type-desc">
               Multiple choice questions with 4 sets
             </div>
           </div>
@@ -202,33 +194,29 @@ const PaperTypeSelector = ({ paperType, setPaperType }) => {
 const GeneratorForm = ({ paperType, paperName, setPaperName, password, setPassword, mcqCount, setMcqCount }) => {
   return (
     <div style={{ marginBottom: '1.5rem' }}>
-      <h3 style={{ fontSize: '1.25rem', marginBottom: '1rem', color: '#333' }}>Configuration</h3>
+      <h3 className="section-title">
+        <Settings style={{ width: '24px', height: '24px' }} />
+        Configuration
+      </h3>
 
       {/* Paper Name */}
       <div style={{ marginBottom: '1.5rem' }}>
-        <label style={{ display: 'block', fontSize: '0.95rem', fontWeight: '600', marginBottom: '0.5rem', color: '#333' }}>
+        <label className="form-label">
           Paper Name
         </label>
         <input
           type="text"
           value={paperName}
           onChange={(e) => setPaperName(e.target.value)}
-          placeholder="e.g., Final_Exam_2024"
-          style={{
-            width: '100%',
-            padding: '0.75rem',
-            border: '2px solid #e0e0e0',
-            borderRadius: '8px',
-            fontSize: '1rem',
-            outline: 'none',
-          }}
+          placeholder="e.g., Final_Exam_2025"
+          className="form-input"
         />
       </div>
 
       {/* MCQ Count */}
       {paperType === 'mcq' && (
         <div style={{ marginBottom: '1.5rem' }}>
-          <label style={{ display: 'block', fontSize: '0.95rem', fontWeight: '600', marginBottom: '0.5rem', color: '#333' }}>
+          <label className="form-label">
             Number of MCQs per Set (1-100)
           </label>
           <input
@@ -237,21 +225,14 @@ const GeneratorForm = ({ paperType, paperName, setPaperName, password, setPasswo
             onChange={(e) => setMcqCount(parseInt(e.target.value) || 20)}
             min="1"
             max="100"
-            style={{
-              width: '100%',
-              padding: '0.75rem',
-              border: '2px solid #e0e0e0',
-              borderRadius: '8px',
-              fontSize: '1rem',
-              outline: 'none',
-            }}
+            className="form-input"
           />
         </div>
       )}
 
       {/* Password */}
       <div style={{ marginBottom: '1.5rem' }}>
-        <label style={{ display: 'block', fontSize: '0.95rem', fontWeight: '600', marginBottom: '0.5rem', color: '#333' }}>
+        <label className="form-label">
           Password Protection (Optional)
         </label>
         <input
@@ -259,16 +240,9 @@ const GeneratorForm = ({ paperType, paperName, setPaperName, password, setPasswo
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Leave empty for no password"
-          style={{
-            width: '100%',
-            padding: '0.75rem',
-            border: '2px solid #e0e0e0',
-            borderRadius: '8px',
-            fontSize: '1rem',
-            outline: 'none',
-          }}
+          className="form-input"
         />
-        <p style={{ fontSize: '0.85rem', color: '#666', marginTop: '0.5rem' }}>
+        <p className="form-helper-text">
           Enter a password to protect the generated file
         </p>
       </div>
@@ -284,22 +258,16 @@ const DownloadSection = ({ downloadUrl, paperName, paperType }) => {
       : `${paperName || 'question_paper'}.docx`;
 
   return (
-    <div style={{
-      marginTop: '2rem',
-      padding: '1.5rem',
-      background: '#f0fff4',
-      border: '2px solid #86efac',
-      borderRadius: '12px',
-    }}>
+    <div className="success-box">
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-        <CheckCircle style={{ width: '28px', height: '28px', color: '#16a34a' }} />
-        <h3 style={{ fontSize: '1.25rem', color: '#16a34a', margin: 0 }}>
+        <CheckCircle className="success-icon" />
+        <h3 className="success-title">
           Paper Generated Successfully!
         </h3>
       </div>
 
       {paperType === 'mcq' && (
-        <p style={{ color: '#166534', marginBottom: '1rem', fontSize: '0.95rem' }}>
+        <p className="success-text">
           Your MCQ paper has been generated with 4 sets (A, B, C, D)
         </p>
       )}
@@ -307,22 +275,65 @@ const DownloadSection = ({ downloadUrl, paperName, paperType }) => {
       <a
         href={downloadUrl}
         download={filename}
-        style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '0.75rem',
-          padding: '0.875rem 1.5rem',
-          background: '#16a34a',
-          color: 'white',
-          textDecoration: 'none',
-          borderRadius: '8px',
-          fontWeight: '600',
-        }}
+        className="download-btn"
       >
         <Download style={{ width: '20px', height: '20px' }} />
         Download {paperType === 'mcq' ? 'All Sets (ZIP)' : 'Paper (DOCX)'}
       </a>
     </div>
+  );
+};
+
+// ============ FOOTER COMPONENT ============
+const Footer = () => {
+  return (
+    <footer className="footer-gradient">
+      <div style={{
+        maxWidth: '900px',
+        margin: '0 auto',
+        padding: '0 1rem',
+        textAlign: 'center',
+        color: 'white',
+      }}>
+        <div style={{ marginBottom: '1rem' }}>
+          <h3 style={{ fontSize: '1.25rem', fontWeight: '700', marginBottom: '0.5rem' }}>
+            Bangalore Institute of Technology
+          </h3>
+          <p style={{ fontSize: '0.95rem', opacity: 0.95 }}>
+            Department of Computer Science & Engineering
+          </p>
+        </div>
+        <div style={{ 
+          fontSize: '0.9rem', 
+          opacity: 0.9,
+          lineHeight: '1.6'
+        }}>
+          <p style={{ marginBottom: '0.5rem' }}>
+            K.R. Road, V.V. Puram, Bangalore - 560004
+          </p>
+          <p style={{ marginBottom: '0.5rem' }}>
+            Affiliated to VTU | Approved by AICTE | Accredited by NBA
+          </p>
+          <p style={{ 
+            marginTop: '1rem', 
+            fontStyle: 'italic',
+            fontSize: '0.95rem',
+            opacity: 0.95 
+          }}>
+            "Technology for Prosperity"
+          </p>
+        </div>
+        <div style={{
+          marginTop: '1.5rem',
+          paddingTop: '1.5rem',
+          borderTop: '1px solid rgba(255, 255, 255, 0.2)',
+          fontSize: '0.85rem',
+          opacity: 0.85
+        }}>
+          <p>© 2025 BIT CSE Department | Student Project</p>
+        </div>
+      </div>
+    </footer>
   );
 };
 
@@ -408,7 +419,14 @@ function App() {
             onClick={handleGenerate}
             disabled={loading || files.length === 0}
           >
-            {loading ? 'Generating...' : 'Generate Question Paper'}
+            {loading ? (
+              <>
+                <div className="spinner"></div>
+                Generating...
+              </>
+            ) : (
+              'Generate Question Paper'
+            )}
           </button>
 
           {downloadUrl && (
@@ -438,6 +456,8 @@ function App() {
           </div>
         </div>
       </main>
+
+      <Footer />
     </div>
   );
 }
