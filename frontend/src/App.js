@@ -36,7 +36,7 @@ const Header = () => {
         }}>
           <div className="logo-container">
             <img 
-              src="https://upload.wikimedia.org/wikipedia/en/d/d7/Bangalore_Institute_of_Technology_logo.png" 
+              src="logo512.png" 
               alt="BIT Logo"
               className="logo-image"
             />
